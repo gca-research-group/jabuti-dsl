@@ -1,9 +1,7 @@
-// This contract must be divided into two contracts, 
-// as the clauses refer to two ports of the integration process
 contract DockRequest {
 	dates{
-		beginDate = "2022-01-28 12:00:00"
-		dueDate =    "2023-01-27 11:59:59"	
+		beginDate = "2026-01-01 08:00:00"
+		dueDate =    "2026-12-31 18:00:00"	
 	}
 	
 	parties{
@@ -52,16 +50,6 @@ contract DockRequest {
 			onBreach(log("Request made outside the valid range"))
 		}
 		
-		//Clause 4 from clauses presented on Section 5 
-		obligation respondToBerthingRequest{
-			//This clause sets the time limit (in seconds) for responding
-			rolePlayer = application
-			operation = response
-			terms{			
-				Timeout(3600)
-			}
-			onBreach(log("Timeout for replying has been exceeded"))
-		}
 	}	
 }
 

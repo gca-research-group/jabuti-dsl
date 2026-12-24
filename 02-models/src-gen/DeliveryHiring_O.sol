@@ -1,5 +1,5 @@
 //SPDX-License-Identifier: MIT
-pragma solidity ^0.8.14;
+pragma solidity ^0.8.10;
 import "./libs/EAI.sol";
 
 contract DeliveryHiring_O {
@@ -16,6 +16,7 @@ contract DeliveryHiring_O {
 	event failEvent(string _logMessage);
 	event successEvent(string _logMessage);
 
+
 	using EAI for EAI.Timeout;
 	using EAI for EAI.MessageContent_Number;
 
@@ -28,8 +29,8 @@ contract DeliveryHiring_O {
 
 	constructor(address _applicationWallet){
 		activated = true;		
-		beginDate = 1672572600;
-		dueDate = 1672572601;
+		beginDate = 1767265200;
+		dueDate = 1798750800;
 		application = EAI.createParty("deliverySystem", _applicationWallet, false);             
 		process = EAI.createParty("integrationProcess", msg.sender, true);    
 		mapParty[msg.sender] = process;
@@ -47,7 +48,7 @@ contract DeliveryHiring_O {
 	function obligation_responseOrder(
 		uint32 accessDateTime,
 		uint256[] memory messageContent_Number
-		) public onlyApplication() returns(bool){
+		) public onlyApplication() withinValidity() returns(bool){
 		require(mapParty[msg.sender].isAware(), "The Application party should sign the contract before interact with it.");	   	 
 		if(
 			!timeout_C1[0].isTimeoutEnded(accessDateTime) &&
@@ -60,6 +61,15 @@ contract DeliveryHiring_O {
 		}
 	
 	}
+// Contract validity uses the block timestamp; both boundaries are inclusive.
+function isWithinValidity() public view returns (bool) {
+    return block.timestamp >= beginDate && block.timestamp <= dueDate;
+}
+	
+modifier withinValidity() {
+    require(isWithinValidity(), "Outside contract validity period");
+    _;
+}
 	/* the process sign the contract by default, the function signContract 
     is used to get the applicationParty signature*/      
     function signContract() public onlyApplication() returns(bool) {

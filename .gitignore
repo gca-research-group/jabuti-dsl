@@ -1,0 +1,17 @@
+# Maven outputs and project-local dependency cache.
+**/target/
+/.maven-cache/
+
+# Local VS Code configuration.
+/.vscode/
+/jabuti.code-workspace
+
+# Standalone Maven build and validation tooling (not required by Eclipse).
+/maven/
+/.mvn/
+/tools/
+/pom.xml
+/mvnw
+/mvnw.cmd
+/MAVEN_VSCODE.md
+/QUOTA_POLICY.md

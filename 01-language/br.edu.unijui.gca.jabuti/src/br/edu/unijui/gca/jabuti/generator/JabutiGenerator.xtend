@@ -83,6 +83,8 @@ class JabutiGenerator extends AbstractGenerator {
 	int paramCounter_if;
 //	ArrayList<String> terms = newArrayList
 	ArrayList<String> termsTypesInUse;
+	ClauseStruct correlatedRequest
+	ClauseStruct correlatedResponse
 
 	override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
 		val c = resource.allContents.filter(Contract).head
@@ -106,12 +108,15 @@ class JabutiGenerator extends AbstractGenerator {
 		variablesMap = new LinkedHashMap<String, StructVar>
 		clauses = new ArrayList<ClauseStruct>
 		termsTypesInUse = newArrayList
+		correlatedRequest = null
+		correlatedResponse = null
 
 		if (ct !== null) {
 			resetCounter // define um contador de clausula como zero, dentro do mapping ele será incrementado
 			for (c : ct.clauses) {
 				this.mappingClauses(c)
 			}
+			configureRequestCorrelation
 			resetCounter // voltar o valor de counter para zero
 			for (v : ct.variables) {
 				if (v.term !== null) {
@@ -127,7 +132,7 @@ class JabutiGenerator extends AbstractGenerator {
 
 		'''
 //SPDX-License-Identifier: MIT
-pragma solidity ^0.8.14;
+pragma solidity ^0.8.10;
 import "./libs/EAI.sol";
 
 contract «ct.name» {
@@ -143,6 +148,8 @@ contract «ct.name» {
 
 «"\t"»event failEvent(string _logMessage);
 «"\t"»event successEvent(string _logMessage);
+
+«generateRequestTrackingDeclarations»
 
 «««/* --------------------------- END: commom code for all contracts ----------------------- */ 
 «««/* =========== BEGIN: codes generated based in specific jabuti contract =================== */
@@ -190,7 +197,7 @@ contract «ct.name» {
 	«FOR c : clauses»	
 	«««Define the name of the functions and their parameters»»	
 	«"\n"»
-	«var listOfParameters = c.termsList.buildParameterForFunction»
+	«var listOfParameters = c.buildClauseParameters»
 	«"\t"»function «c.type»_«c.name»(
 	«FOR termType: listOfParameters»	
 		«IF termType.isTheLastTermType(listOfParameters)»
@@ -199,10 +206,11 @@ contract «ct.name» {
 			«"\t\t"»«termType»,
 		«ENDIF»
 	«ENDFOR»
-«"\t\t"») public «IF c.rolePlayer == "PROCESS"»onlyProcess()«ELSE»onlyApplication()«ENDIF» returns(bool){
+«"\t\t"») public «IF c.rolePlayer == "PROCESS"»onlyProcess()«ELSE»onlyApplication()«ENDIF» withinValidity() returns(bool){
 	«IF c.rolePlayer == "APPLICATION"»
 		«"\t\t"»require(mapParty[msg.sender].isAware(), "The Application party should sign the contract before interact with it.");	   	 
 	«ENDIF»
+	«generateRequestPreconditions(c)»
 	«««	
 	«««GERADOR DOS IF STATEMENT»»
 «"\t"»«generateIfStatementBaseInTheTermsOfTheClause(c)»
@@ -215,12 +223,187 @@ contract «ct.name» {
 «««
 «««/* -------------- END: codes generated based in specific jabuti contract ------------- 
 «««/*---------------- 6º STEP: Insert the code common to all contracts  ------------------------------------------*/»»	
+«generateValidityCheck»
+«generateRequestTrackingFunctions»
 «insertTheCodeCommonToAllContracts»
     
 }
 '''
 	}
+
+	// A single request/response clause pair can have many simultaneous request instances.
+	// The DSL has no explicit relation for choosing between multiple clause pairs.
+	def void configureRequestCorrelation() {
+		val requests = clauses.filter[type == "right" && operationType == "request"].toList
+		val responses = clauses.filter[type == "obligation" && operationType == "response"].toList
+		if (requests.empty || responses.empty || !responses.exists[termsList.exists[it instanceof Timeout_S]]) {
+			return
+		}
+		if (requests.size != 1 || responses.size != 1) {
+			throw new IllegalArgumentException("Timed request/response correlation requires exactly one right-request clause and one obligation-response clause per contract.")
+		}
+		val response = responses.head
+		if (response.logicalOperators.exists[it != "&&"]) {
+			throw new IllegalArgumentException("Timed response correlation currently requires positive terms combined with AND; OR and NOT require an explicit expiration policy.")
+		}
+		correlatedRequest = requests.head
+		correlatedResponse = response
+	}
+
+	def boolean isCorrelatedClause(ClauseStruct clause) {
+		clause === correlatedRequest || clause === correlatedResponse
+	}
+
+	def buildClauseParameters(ClauseStruct clause) {
+		val parameters = clause.termsList.buildParameterForFunction
+		if (clause.isCorrelatedClause) {
+			parameters.add(0, "uint256 requestId")
+			if (!parameters.contains("uint32 accessDateTime")) {
+				parameters.add("uint32 accessDateTime")
+			}
+		}
+		return parameters
+	}
+
+	def generateRequestTrackingDeclarations() {
+		'''
+		«IF correlatedResponse !== null»
+		enum RequestState { None, Pending, Fulfilled, Violated, Expired }
+		struct RequestRecord {
+		    RequestState state;
+		    uint32 requestedAt;
+		    uint256 responseClauseId;
+		    address responder;
+		    EAI.Timeout[] timeouts;
+		    uint32[] quotaWindowEnds;
+		}
+		mapping(uint256 => RequestRecord) private requests;
+		event RequestOpened(uint256 indexed requestId, uint256 indexed responseClauseId, uint32 requestedAt, address responder);
+		event RequestClosed(uint256 indexed requestId, RequestState state);
+		«ENDIF»
+		'''
+	}
+
+	def generateRequestPreconditions(ClauseStruct clause) {
+		'''
+		«IF clause === correlatedRequest»
+		require(requestId != 0, "Request ID must be nonzero");
+		RequestRecord storage requestRecord = requests[requestId];
+		require(requestRecord.state == RequestState.None, "Request ID already used");
+		«ELSEIF clause === correlatedResponse»
+		RequestRecord storage requestRecord = requests[requestId];
+		require(requestRecord.state == RequestState.Pending, "Request is not pending");
+		require(requestRecord.responseClauseId == «clause.id», "Incorrect response clause");
+		require(requestRecord.responder == msg.sender, "Incorrect responder");
+		require(accessDateTime >= requestRecord.requestedAt, "Response predates request");
+		«ENDIF»
+		'''
+	}
+
+	def generateOpenRequest() {
+		'''
+		requestRecord.state = RequestState.Pending;
+		requestRecord.requestedAt = accessDateTime;
+		requestRecord.responseClauseId = «correlatedResponse.id»;
+		requestRecord.responder = «IF correlatedResponse.rolePlayer == "PROCESS"»process«ELSE»application«ENDIF».walletAddress;
+		for (uint256 i = 0; i < timeout_C«correlatedResponse.id».length; i++) {
+		    requestRecord.timeouts.push(EAI.createTimeout(timeout_C«correlatedResponse.id»[i].timeIncrement));
+		    requestRecord.timeouts[i].setEndTimeInTimeout(accessDateTime);
+		}
+		emit RequestOpened(requestId, «correlatedResponse.id», accessDateTime, requestRecord.responder);
+		'''
+	}
+
+	def generateRequestTrackingFunctions() {
+		'''
+		«IF correlatedResponse !== null»
+		function getRequest(uint256 requestId) public view onlyInvolvedParties()
+		    returns (RequestState state, uint32 requestedAt, uint256 responseClauseId, address responder, uint256 timeoutCount) {
+		    RequestRecord storage record = requests[requestId];
+		    return (record.state, record.requestedAt, record.responseClauseId, record.responder, record.timeouts.length);
+		}
+
+		function getRequestDeadline(uint256 requestId, uint256 timeoutIndex) public view onlyInvolvedParties() returns (uint32) {
+		    require(requests[requestId].state != RequestState.None, "Unknown request");
+		    return requests[requestId].timeouts[timeoutIndex].endTime;
+		}
+
+		function hasExpiredTimeout(RequestRecord storage record, uint256 timestamp) private view returns (bool) {
+		    for (uint256 i = 0; i < record.timeouts.length; i++) {
+		        if (timestamp > record.timeouts[i].endTime) {
+		            return true;
+		        }
+		    }
+		    return false;
+		}
+
+		«IF correlatedRequest.termsList.exists[it instanceof MaxNumberOfOperationByTime_S]»
+		// Remember only the quota units actually consumed by this accepted request.
+		function consumeRequestQuota(RequestRecord storage record, uint256 quotaIndex, uint32 timestamp) private {
+		    EAI.MaxNumberOfOperationByTime storage quota = maxNumberOfOperationByTime_C«correlatedRequest.id»[quotaIndex];
+		    bool consumed = quota.decreaseOneOperation_ByTime(timestamp);
+		    record.quotaWindowEnds.push(consumed ? quota.endTime : 0);
+		}
+
+		function isOriginalQuotaWindow(RequestRecord storage record, EAI.MaxNumberOfOperationByTime storage quota,
+		    uint32 originalEnd, uint256 timestamp) private view returns (bool) {
+		    if (quota.endTime != originalEnd || timestamp < record.requestedAt) {
+		        return false;
+		    }
+		    if (quota.timeUnit <= uint8(EAI.TimeUnit.WEEK)) {
+		        return timestamp < originalEnd;
+		    }
+		    // Month endTime is a month number; include the year to avoid cross-year credits.
+		    (uint32 requestYear, uint32 requestMonth,) = EAI.timeStampToDate(record.requestedAt);
+		    (uint32 year, uint32 month,) = EAI.timeStampToDate(timestamp);
+		    return year == requestYear && (quota.timeUnit == uint8(EAI.TimeUnit.YEAR) || month == requestMonth);
+		}
+
+		// Called only while closing a Pending request as Expired; later closures are rejected.
+		function restoreRequestQuota(RequestRecord storage record, uint256 timestamp) private {
+		    for (uint256 i = 0; i < record.quotaWindowEnds.length; i++) {
+		        EAI.MaxNumberOfOperationByTime storage quota = maxNumberOfOperationByTime_C«correlatedRequest.id»[i];
+		        uint32 originalEnd = record.quotaWindowEnds[i];
+		        if (originalEnd != 0 && isOriginalQuotaWindow(record, quota, originalEnd, timestamp)
+		            && quota.rest < quota.amount) {
+		            quota.increaseOneOperation_ByTime();
+		        }
+		    }
+		}
+		«ENDIF»
+
+		// A monitor must submit through the process or application wallet; no separate role is added.
+		// It remains callable after dueDate to record unresolved obligations.
+		function expireRequest(uint256 requestId) public onlyInvolvedParties() returns (bool) {
+		    RequestRecord storage record = requests[requestId];
+		    require(record.state == RequestState.Pending, "Request is not pending");
+		    require(hasExpiredTimeout(record, block.timestamp), "Response deadline has not elapsed");
+		    record.state = RequestState.Expired;
+		    «IF correlatedRequest.termsList.exists[it instanceof MaxNumberOfOperationByTime_S]»
+		    restoreRequestQuota(record, block.timestamp);
+		    «ENDIF»
+		    emit failEvent("Response not received within time limit");
+		    emit RequestClosed(requestId, RequestState.Expired);
+		    return true;
+		}
+		«ENDIF»
+		'''
+	}
 	
+	def generateValidityCheck() {
+	    '''
+	    // Contract validity uses the block timestamp; both boundaries are inclusive.
+	    function isWithinValidity() public view returns (bool) {
+	        return block.timestamp >= beginDate && block.timestamp <= dueDate;
+	    }
+	
+	    modifier withinValidity() {
+	        require(isWithinValidity(), "Outside contract validity period");
+	        _;
+	    }
+	    '''
+	}
+
 	def insertTheCodeCommonToAllContracts(){
 		'''
 		«"\t"»/* the process sign the contract by default, the function signContract 
@@ -335,7 +518,9 @@ contract «ct.name» {
 	«"\t\t"»){
 		«««	
 		«««GERADOR DO CORPO DO IF STATEMENT»»		
-			«IF clauses.get(counter).operationType == "request" && clauses.get(counter).type == "right"»
+			«IF c === correlatedRequest»
+				«generateOpenRequest»
+			«ELSEIF clauses.get(counter).operationType == "request" && clauses.get(counter).type == "right"»
 				«var id = getIdOfClauseWithOperationType("response")»
 				«IF id >=0»
 					«FOR term: clauses.get(id).termsList»
@@ -350,7 +535,11 @@ contract «ct.name» {
 			«var messageContent_Number_PerTime_counter=0»
 			«FOR term: clauses.get(counter).termsList»
 				«IF term instanceof MaxNumberOfOperationByTime_S»			
+					«IF c === correlatedRequest»
+					consumeRequestQuota(requestRecord, «maxNumberOfOperationByTime_counter++», accessDateTime);
+					«ELSE»
 		 			«"\t\t"»«term.class.simpleName.removeTermSuffix.toFirstLower»_C«counter+1»[«maxNumberOfOperationByTime_counter++»].decreaseOneOperation_ByTime(accessDateTime);
+					«ENDIF»
 				«ELSEIF term instanceof MaxNumberOfOperation_S»
 	 				«"\t\t"»«term.class.simpleName.removeTermSuffix.toFirstLower»_C«counter+1»[«maxNumberOfOperation_counter++»].decreaseOneOperation();
 				«ELSEIF term instanceof MessageContent_Number_PerTime_S»
@@ -367,6 +556,10 @@ contract «ct.name» {
 				«IF !c.successMessage.nullOrEmpty»
 					«"\t\t"»emit successEvent("«c.successMessage»")						
 				«ENDIF»
+				«IF c === correlatedResponse»
+				requestRecord.state = RequestState.Fulfilled;
+				emit RequestClosed(requestId, RequestState.Fulfilled);
+				«ENDIF»
 				«"\t\t"»return true;
 			«ENDIF»
 	«"\t"»}else{	
@@ -375,7 +568,9 @@ contract «ct.name» {
 				«IF id >=0»
 					«FOR term: clauses.get(id).termsList»
 						«IF term instanceof MaxNumberOfOperationByTime_S»
+							«IF c !== correlatedResponse»
 		 					«"\t\t"»«term.class.simpleName.removeTermSuffix.toFirstLower»_C«id+1»[«maxNumberOfOperationByTime_counter++»].increaseOneOperation_ByTime();
+							«ENDIF»
 						«ELSEIF term instanceof MaxNumberOfOperation_S»
 		 					«"\t\t"»«term.class.simpleName.removeTermSuffix.toFirstLower»_C«id+1»[«maxNumberOfOperation_counter++»].increaseOneOperation();
 						«ELSEIF term instanceof MessageContent_Number_PerTime_S»
@@ -391,6 +586,15 @@ contract «ct.name» {
 				«ENDIF»
 				«"\t\t"»return true;
 			«ELSE»
+				«IF c === correlatedResponse»
+				requestRecord.state = hasExpiredTimeout(requestRecord, accessDateTime) ? RequestState.Expired : RequestState.Violated;
+				«IF correlatedRequest.termsList.exists[it instanceof MaxNumberOfOperationByTime_S]»
+				if (requestRecord.state == RequestState.Expired) {
+				    restoreRequestQuota(requestRecord, accessDateTime);
+				}
+				«ENDIF»
+				emit RequestClosed(requestId, requestRecord.state);
+				«ENDIF»
 				«IF !c.failMessage.nullOrEmpty»							
 		 			«"\t\t"»emit failEvent("«c.failMessage»");
 				«ENDIF»					
@@ -552,7 +756,11 @@ contract «ct.name» {
 				ifParameter = "timeInterval_C" + (counter + 1) + "[" + id + "].isIntoTimeInterval(accessTime)"
 			}
 			case "Timeout_S": {
-				ifParameter = "!timeout_C" + (counter + 1) + "[" + id + "].isTimeoutEnded(accessDateTime)"
+				if (clauses.get(counter) === correlatedResponse) {
+					ifParameter = "!requestRecord.timeouts[" + id + "].isTimeoutEnded(accessDateTime)"
+				} else {
+					ifParameter = "!timeout_C" + (counter + 1) + "[" + id + "].isTimeoutEnded(accessDateTime)"
+				}
 			}
 			case "WeekDaysInterval_S": {
 				ifParameter = "weekDaysInterval_C" + (counter + 1) + "[" + id + "].isIntoWeekDaysInterval(" +

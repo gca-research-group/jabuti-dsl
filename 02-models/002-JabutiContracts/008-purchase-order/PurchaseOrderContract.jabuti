@@ -1,8 +1,8 @@
 contract PurchaseOrderProvider {
 		   
 	dates{
-		beginDate = "2021-10-01 17:00:00"
-		dueDate =   "2022-10-01 12:00:00"
+		beginDate = "2026-01-01 08:00:00"
+		dueDate =   "2026-12-31 18:00:00"
 	}
 	
 	parties{

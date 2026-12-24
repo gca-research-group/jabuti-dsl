@@ -1,0 +1,2233 @@
+{
+  "compiler": "solc, the solidity compiler commandline interface\nVersion: 0.8.10+commit.fc410830.Linux.g++",
+  "evmVersion": "london",
+  "optimizer": false,
+  "sourceSha256": {
+    "DeliveryHiring.sol": "ec5789d16b510b437850becaff3243f15a358445182a4c868ae57ac7d4b68eed",
+    "OrcidUpdating.sol": "300b6862c3aa084dde197dd2bbad599740df09a619a770a9f8f2d77f2f34fa22",
+    "libs/EAI.sol": "d9658734d9d4df1e45adf8a02d242b6b4feb2659af4fb77093e37ded98c0a6db"
+  },
+  "backend": "eth-tester / Py-EVM (isolated local chain)",
+  "fixedGenesisTimestamp": 1780272000,
+  "testsRun": 47,
+  "passed": [
+    "__main__.DeliveryTests.test_closed_id_cannot_be_reused",
+    "__main__.DeliveryTests.test_completed_response_cannot_be_repeated",
+    "__main__.DeliveryTests.test_duplicate_pending_id_is_rejected",
+    "__main__.DeliveryTests.test_expiration_at_exact_deadline_is_rejected",
+    "__main__.DeliveryTests.test_expiration_is_available_after_contract_validity",
+    "__main__.DeliveryTests.test_invalid_delivery_content_closes_the_request",
+    "__main__.DeliveryTests.test_late_response_after_window_end_does_not_refund_stale_quota",
+    "__main__.DeliveryTests.test_late_response_and_monitor_cannot_refund_twice",
+    "__main__.DeliveryTests.test_late_response_does_not_credit_a_renewed_window",
+    "__main__.DeliveryTests.test_late_response_restores_credit_for_a_retry",
+    "__main__.DeliveryTests.test_missing_response_requires_explicit_expiration",
+    "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+    "__main__.DeliveryTests.test_monitor_after_window_end_does_not_refund_stale_quota",
+    "__main__.DeliveryTests.test_monitor_and_late_response_cannot_refund_twice",
+    "__main__.DeliveryTests.test_monitor_expiration_does_not_credit_a_renewed_window",
+    "__main__.DeliveryTests.test_only_the_assigned_parties_can_act",
+    "__main__.DeliveryTests.test_overlapping_requests_keep_their_own_deadlines",
+    "__main__.DeliveryTests.test_quota_acceptance_rejection_and_valid_response",
+    "__main__.DeliveryTests.test_quota_exhaustion_and_exact_window_renewal",
+    "__main__.DeliveryTests.test_rejected_request_does_not_reserve_its_id",
+    "__main__.DeliveryTests.test_response_at_exact_deadline_is_accepted",
+    "__main__.DeliveryTests.test_response_cannot_predate_its_request",
+    "__main__.DeliveryTests.test_responses_can_arrive_in_reverse_order",
+    "__main__.DeliveryTests.test_unknown_response_and_expiration_are_rejected",
+    "__main__.DeliveryTests.test_zero_id_is_rejected",
+    "__main__.OrcidTests.test_closed_id_cannot_be_reused",
+    "__main__.OrcidTests.test_completed_response_cannot_be_repeated",
+    "__main__.OrcidTests.test_duplicate_pending_id_is_rejected",
+    "__main__.OrcidTests.test_expiration_at_exact_deadline_is_rejected",
+    "__main__.OrcidTests.test_expiration_is_available_after_contract_validity",
+    "__main__.OrcidTests.test_late_response_after_window_end_does_not_refund_stale_quota",
+    "__main__.OrcidTests.test_late_response_and_monitor_cannot_refund_twice",
+    "__main__.OrcidTests.test_late_response_does_not_credit_a_renewed_window",
+    "__main__.OrcidTests.test_missing_response_requires_explicit_expiration",
+    "__main__.OrcidTests.test_monitor_after_window_end_does_not_refund_stale_quota",
+    "__main__.OrcidTests.test_monitor_and_late_response_cannot_refund_twice",
+    "__main__.OrcidTests.test_monitor_expiration_does_not_credit_a_renewed_window",
+    "__main__.OrcidTests.test_only_the_assigned_parties_can_act",
+    "__main__.OrcidTests.test_overlapping_requests_keep_their_own_deadlines",
+    "__main__.OrcidTests.test_quota_acceptance_rejection_and_valid_response",
+    "__main__.OrcidTests.test_quota_exhaustion_and_exact_window_renewal",
+    "__main__.OrcidTests.test_rejected_request_does_not_reserve_its_id",
+    "__main__.OrcidTests.test_response_at_exact_deadline_is_accepted",
+    "__main__.OrcidTests.test_response_cannot_predate_its_request",
+    "__main__.OrcidTests.test_responses_can_arrive_in_reverse_order",
+    "__main__.OrcidTests.test_unknown_response_and_expiration_are_rejected",
+    "__main__.OrcidTests.test_zero_id_is_rejected"
+  ],
+  "failures": [],
+  "errors": [],
+  "success": true,
+  "returnValueObservation": "eth_call simulation; state/events verified on separate mined transactions",
+  "representativeCases": {
+    "V1": {
+      "testSelectors": [
+        "DeliveryTests.test_invalid_delivery_content_closes_the_request"
+      ],
+      "passedTests": [
+        "__main__.DeliveryTests.test_invalid_delivery_content_closes_the_request"
+      ],
+      "executionRecords": [
+        {
+          "test": "__main__.DeliveryTests.test_invalid_delivery_content_closes_the_request",
+          "contract": "DeliveryHiring",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x21ed5fec5c98170a951e9a454c0f32766f30ec8562a9fab1b2541ed30f283dfb",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.DeliveryTests.test_invalid_delivery_content_closes_the_request",
+          "contract": "DeliveryHiring",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.DeliveryTests.test_invalid_delivery_content_closes_the_request",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xf1f36003e949749682223338fb7a6c3cbbc913e9ad25eaab51590b8907a7c9d7",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_invalid_delivery_content_closes_the_request",
+          "contract": "DeliveryHiring",
+          "function": "obligation_responseOrder",
+          "arguments": [
+            1,
+            1780272101,
+            [
+              16
+            ]
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": false,
+          "observedReturn": false,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x835e3bc17c8d91b4760a368fa247b6eff4adc72d3b6b001f877c3406f3269630",
+          "blockTimestamp": 1780272101,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 3
+              },
+              "logIndex": 0
+            },
+            {
+              "name": "failEvent",
+              "arguments": {
+                "_logMessage": "response performed outside of time limit or delivery time too long"
+              },
+              "logIndex": 1
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 3,
+            "state": "Violated",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_invalid_delivery_content_closes_the_request",
+          "contract": "DeliveryHiring",
+          "function": "obligation_responseOrder",
+          "arguments": [
+            1,
+            1780272102,
+            [
+              15
+            ]
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": "Request is not pending",
+          "observedRevert": "execution reverted: Request is not pending",
+          "expectedReceiptStatus": 0,
+          "receiptStatus": 0,
+          "transactionHash": "0x39d9927f545ce923f9f8e0b83bbf12ae621fe27e22b2386bd8c3776d2f8efabb",
+          "blockTimestamp": 1780272102,
+          "events": [],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 3,
+            "state": "Violated",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        }
+      ],
+      "quotaObservations": [
+        {
+          "test": "__main__.DeliveryTests.test_invalid_delivery_content_closes_the_request",
+          "step": "before invalid response content",
+          "quotaIndex": 0,
+          "blockTimestamp": 1780272100,
+          "amount": 3,
+          "timeUnit": 1,
+          "byTime": 60,
+          "rest": 2,
+          "endTime": 1780272120
+        },
+        {
+          "test": "__main__.DeliveryTests.test_invalid_delivery_content_closes_the_request",
+          "step": "invalid response content",
+          "quotaIndex": 0,
+          "blockTimestamp": 1780272101,
+          "amount": 3,
+          "timeUnit": 1,
+          "byTime": 60,
+          "rest": 2,
+          "endTime": 1780272120
+        }
+      ],
+      "allMappedTestsPassed": true
+    },
+    "V2": {
+      "testSelectors": [
+        "DeliveryTests.test_response_at_exact_deadline_is_accepted",
+        "DeliveryTests.test_overlapping_requests_keep_their_own_deadlines",
+        "OrcidTests.test_response_at_exact_deadline_is_accepted",
+        "OrcidTests.test_overlapping_requests_keep_their_own_deadlines"
+      ],
+      "passedTests": [
+        "__main__.DeliveryTests.test_overlapping_requests_keep_their_own_deadlines",
+        "__main__.DeliveryTests.test_response_at_exact_deadline_is_accepted",
+        "__main__.OrcidTests.test_overlapping_requests_keep_their_own_deadlines",
+        "__main__.OrcidTests.test_response_at_exact_deadline_is_accepted"
+      ],
+      "executionRecords": [
+        {
+          "test": "__main__.DeliveryTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "DeliveryHiring",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x21ed5fec5c98170a951e9a454c0f32766f30ec8562a9fab1b2541ed30f283dfb",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.DeliveryTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "DeliveryHiring",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.DeliveryTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xf1f36003e949749682223338fb7a6c3cbbc913e9ad25eaab51590b8907a7c9d7",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            2,
+            1780272103,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x410f8cb989b78bb4e84b0b5572b0f344aed6076370f6baaa77e1365d10a37da0",
+          "blockTimestamp": 1780272103,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 2,
+                "responseClauseId": 2,
+                "requestedAt": 1780272103,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 2,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272103,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "DeliveryHiring",
+          "function": "obligation_responseOrder",
+          "arguments": [
+            1,
+            1780272121,
+            [
+              15
+            ]
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": false,
+          "observedReturn": false,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x66b095471db9906624ade39debd375c047086550a01012165f51ea96ceb2486d",
+          "blockTimestamp": 1780272121,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 4
+              },
+              "logIndex": 0
+            },
+            {
+              "name": "failEvent",
+              "arguments": {
+                "_logMessage": "response performed outside of time limit or delivery time too long"
+              },
+              "logIndex": 1
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 4,
+            "state": "Expired",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "DeliveryHiring",
+          "function": "obligation_responseOrder",
+          "arguments": [
+            2,
+            1780272122,
+            [
+              15
+            ]
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x32fe5b97eb43e4cb4b8d260d7e738d8efbac1775dc90f12eb4a860cbe711f30e",
+          "blockTimestamp": 1780272122,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 2,
+                "state": 2
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 2,
+            "stateCode": 2,
+            "state": "Fulfilled",
+            "requestedAt": 1780272103,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_response_at_exact_deadline_is_accepted",
+          "contract": "DeliveryHiring",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x21ed5fec5c98170a951e9a454c0f32766f30ec8562a9fab1b2541ed30f283dfb",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.DeliveryTests.test_response_at_exact_deadline_is_accepted",
+          "contract": "DeliveryHiring",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.DeliveryTests.test_response_at_exact_deadline_is_accepted",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xf1f36003e949749682223338fb7a6c3cbbc913e9ad25eaab51590b8907a7c9d7",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_response_at_exact_deadline_is_accepted",
+          "contract": "DeliveryHiring",
+          "function": "obligation_responseOrder",
+          "arguments": [
+            1,
+            1780272120,
+            [
+              15
+            ]
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x25c609897efd19fd1fcd6e2ab820e676eda4721db81ab1b845a6d42a8449e6fa",
+          "blockTimestamp": 1780272120,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 2
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 2,
+            "state": "Fulfilled",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "OrcidUpdating",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xcb3c2dd7fd483dc1426577c54f9c34353767d67553026599053f4fbeb2daeb31",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.OrcidTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "OrcidUpdating",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.OrcidTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "OrcidUpdating",
+          "function": "right_requestUpdate",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              true,
+              true
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xe6c7ac5f0b694b15e1bafbf89c7b1c2349f56b2fc687c5b2d946e41fe2561cf1",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "OrcidUpdating",
+          "function": "right_requestUpdate",
+          "arguments": [
+            2,
+            1780272103,
+            [
+              true,
+              true
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x209ebb9ad26030e146836699862542fcd81519c7231d92ab37a121cb16767aad",
+          "blockTimestamp": 1780272103,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 2,
+                "responseClauseId": 2,
+                "requestedAt": 1780272103,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 2,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272103,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "OrcidUpdating",
+          "function": "obligation_responseWorks",
+          "arguments": [
+            1,
+            1780272106
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": false,
+          "observedReturn": false,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x389bc1071068c5981860815c282a8bff5500101f423cd50c4e77f80d167647c1",
+          "blockTimestamp": 1780272106,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 4
+              },
+              "logIndex": 0
+            },
+            {
+              "name": "failEvent",
+              "arguments": {
+                "_logMessage": "response performed outside of time limit"
+              },
+              "logIndex": 1
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 4,
+            "state": "Expired",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_overlapping_requests_keep_their_own_deadlines",
+          "contract": "OrcidUpdating",
+          "function": "obligation_responseWorks",
+          "arguments": [
+            2,
+            1780272107
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xc81a6313ca1127628f46e79c68473d478de26a608ee180add73ee1cc40418dfd",
+          "blockTimestamp": 1780272107,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 2,
+                "state": 2
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 2,
+            "stateCode": 2,
+            "state": "Fulfilled",
+            "requestedAt": 1780272103,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_response_at_exact_deadline_is_accepted",
+          "contract": "OrcidUpdating",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xcb3c2dd7fd483dc1426577c54f9c34353767d67553026599053f4fbeb2daeb31",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.OrcidTests.test_response_at_exact_deadline_is_accepted",
+          "contract": "OrcidUpdating",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.OrcidTests.test_response_at_exact_deadline_is_accepted",
+          "contract": "OrcidUpdating",
+          "function": "right_requestUpdate",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              true,
+              true
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xe6c7ac5f0b694b15e1bafbf89c7b1c2349f56b2fc687c5b2d946e41fe2561cf1",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_response_at_exact_deadline_is_accepted",
+          "contract": "OrcidUpdating",
+          "function": "obligation_responseWorks",
+          "arguments": [
+            1,
+            1780272105
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xe1613e526baf3b5809699e3d19b079ac47d228a0ceec50acc9763854dcfe3da8",
+          "blockTimestamp": 1780272105,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 2
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 2,
+            "state": "Fulfilled",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        }
+      ],
+      "quotaObservations": [],
+      "allMappedTestsPassed": true
+    },
+    "V3": {
+      "testSelectors": [
+        "DeliveryTests.test_responses_can_arrive_in_reverse_order",
+        "OrcidTests.test_responses_can_arrive_in_reverse_order"
+      ],
+      "passedTests": [
+        "__main__.DeliveryTests.test_responses_can_arrive_in_reverse_order",
+        "__main__.OrcidTests.test_responses_can_arrive_in_reverse_order"
+      ],
+      "executionRecords": [
+        {
+          "test": "__main__.DeliveryTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "DeliveryHiring",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x21ed5fec5c98170a951e9a454c0f32766f30ec8562a9fab1b2541ed30f283dfb",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.DeliveryTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "DeliveryHiring",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.DeliveryTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xf1f36003e949749682223338fb7a6c3cbbc913e9ad25eaab51590b8907a7c9d7",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            2,
+            1780272101,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x67f2931d5b285959e39ac661bad824c87426904d7de422d060eddda81c086e0d",
+          "blockTimestamp": 1780272101,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 2,
+                "responseClauseId": 2,
+                "requestedAt": 1780272101,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 2,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272101,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "DeliveryHiring",
+          "function": "obligation_responseOrder",
+          "arguments": [
+            2,
+            1780272102,
+            [
+              15
+            ]
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xedd13b284a48418ca987ab1ceecd481f43745cf0d8c3f2fdd74dba99db078943",
+          "blockTimestamp": 1780272102,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 2,
+                "state": 2
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 2,
+            "stateCode": 2,
+            "state": "Fulfilled",
+            "requestedAt": 1780272101,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "DeliveryHiring",
+          "function": "obligation_responseOrder",
+          "arguments": [
+            1,
+            1780272103,
+            [
+              15
+            ]
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x6cee566c49e01dbd9f11d83a5a0c0b07df81f9231924cb4fce35a9dd01f911b4",
+          "blockTimestamp": 1780272103,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 2
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 2,
+            "state": "Fulfilled",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "OrcidUpdating",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xcb3c2dd7fd483dc1426577c54f9c34353767d67553026599053f4fbeb2daeb31",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.OrcidTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "OrcidUpdating",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.OrcidTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "OrcidUpdating",
+          "function": "right_requestUpdate",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              true,
+              true
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xe6c7ac5f0b694b15e1bafbf89c7b1c2349f56b2fc687c5b2d946e41fe2561cf1",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "OrcidUpdating",
+          "function": "right_requestUpdate",
+          "arguments": [
+            2,
+            1780272101,
+            [
+              true,
+              true
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x6ff67666cac7fc35d65b7d0aa9f41f7af6210c0711641d5c96ff5ff148376ee0",
+          "blockTimestamp": 1780272101,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 2,
+                "responseClauseId": 2,
+                "requestedAt": 1780272101,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 2,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272101,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "OrcidUpdating",
+          "function": "obligation_responseWorks",
+          "arguments": [
+            2,
+            1780272102
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x3ce48a09c27777f63e37811ac4cd8b682647ab8aee2238d75429c877b626454d",
+          "blockTimestamp": 1780272102,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 2,
+                "state": 2
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 2,
+            "stateCode": 2,
+            "state": "Fulfilled",
+            "requestedAt": 1780272101,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_responses_can_arrive_in_reverse_order",
+          "contract": "OrcidUpdating",
+          "function": "obligation_responseWorks",
+          "arguments": [
+            1,
+            1780272103
+          ],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x66e83ffeac1bd35689e25f224e3c1ca8f403a1305383a5ff5c5dcae7e59f43ab",
+          "blockTimestamp": 1780272103,
+          "events": [
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 2
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 2,
+            "state": "Fulfilled",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        }
+      ],
+      "quotaObservations": [],
+      "allMappedTestsPassed": true
+    },
+    "V4": {
+      "testSelectors": [
+        "DeliveryTests.test_duplicate_pending_id_is_rejected",
+        "OrcidTests.test_duplicate_pending_id_is_rejected"
+      ],
+      "passedTests": [
+        "__main__.DeliveryTests.test_duplicate_pending_id_is_rejected",
+        "__main__.OrcidTests.test_duplicate_pending_id_is_rejected"
+      ],
+      "executionRecords": [
+        {
+          "test": "__main__.DeliveryTests.test_duplicate_pending_id_is_rejected",
+          "contract": "DeliveryHiring",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x21ed5fec5c98170a951e9a454c0f32766f30ec8562a9fab1b2541ed30f283dfb",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.DeliveryTests.test_duplicate_pending_id_is_rejected",
+          "contract": "DeliveryHiring",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.DeliveryTests.test_duplicate_pending_id_is_rejected",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xf1f36003e949749682223338fb7a6c3cbbc913e9ad25eaab51590b8907a7c9d7",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_duplicate_pending_id_is_rejected",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            1,
+            1780272101,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": "Request ID already used",
+          "observedRevert": "execution reverted: Request ID already used",
+          "expectedReceiptStatus": 0,
+          "receiptStatus": 0,
+          "transactionHash": "0x8624dba87f0fd7883c77c13aa94fa75b984dfd9fdbc32b6c2780768b2300ce75",
+          "blockTimestamp": 1780272101,
+          "events": [],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_duplicate_pending_id_is_rejected",
+          "contract": "OrcidUpdating",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xcb3c2dd7fd483dc1426577c54f9c34353767d67553026599053f4fbeb2daeb31",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.OrcidTests.test_duplicate_pending_id_is_rejected",
+          "contract": "OrcidUpdating",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.OrcidTests.test_duplicate_pending_id_is_rejected",
+          "contract": "OrcidUpdating",
+          "function": "right_requestUpdate",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              true,
+              true
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xe6c7ac5f0b694b15e1bafbf89c7b1c2349f56b2fc687c5b2d946e41fe2561cf1",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_duplicate_pending_id_is_rejected",
+          "contract": "OrcidUpdating",
+          "function": "right_requestUpdate",
+          "arguments": [
+            1,
+            1780272101,
+            [
+              true,
+              true
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": "Request ID already used",
+          "observedRevert": "execution reverted: Request ID already used",
+          "expectedReceiptStatus": 0,
+          "receiptStatus": 0,
+          "transactionHash": "0xbf7c64d251f345f633cfbb94528b0bd8d15c4457cef66099bcd560615418a92f",
+          "blockTimestamp": 1780272101,
+          "events": [],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        }
+      ],
+      "quotaObservations": [],
+      "allMappedTestsPassed": true
+    },
+    "V5": {
+      "testSelectors": [
+        "DeliveryTests.test_missing_response_requires_explicit_expiration",
+        "OrcidTests.test_missing_response_requires_explicit_expiration"
+      ],
+      "passedTests": [
+        "__main__.DeliveryTests.test_missing_response_requires_explicit_expiration",
+        "__main__.OrcidTests.test_missing_response_requires_explicit_expiration"
+      ],
+      "executionRecords": [
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_requires_explicit_expiration",
+          "contract": "DeliveryHiring",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x21ed5fec5c98170a951e9a454c0f32766f30ec8562a9fab1b2541ed30f283dfb",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_requires_explicit_expiration",
+          "contract": "DeliveryHiring",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_requires_explicit_expiration",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xf1f36003e949749682223338fb7a6c3cbbc913e9ad25eaab51590b8907a7c9d7",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_requires_explicit_expiration",
+          "contract": "DeliveryHiring",
+          "function": "expireRequest",
+          "arguments": [
+            1
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xfe4e37d63316e2ad5650ef929b5125e7c4a7cab953d663041d85b344b855b756",
+          "blockTimestamp": 1780272122,
+          "events": [
+            {
+              "name": "failEvent",
+              "arguments": {
+                "_logMessage": "Response not received within time limit"
+              },
+              "logIndex": 0
+            },
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 4
+              },
+              "logIndex": 1
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 4,
+            "state": "Expired",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_requires_explicit_expiration",
+          "contract": "DeliveryHiring",
+          "function": "expireRequest",
+          "arguments": [
+            1
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": "Request is not pending",
+          "observedRevert": "execution reverted: Request is not pending",
+          "expectedReceiptStatus": 0,
+          "receiptStatus": 0,
+          "transactionHash": "0x2d798c19cabb808b1005108fc755d0fad6e06bdcd59105707264046a4f0a9b01",
+          "blockTimestamp": 1780272123,
+          "events": [],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 4,
+            "state": "Expired",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_missing_response_requires_explicit_expiration",
+          "contract": "OrcidUpdating",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xcb3c2dd7fd483dc1426577c54f9c34353767d67553026599053f4fbeb2daeb31",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.OrcidTests.test_missing_response_requires_explicit_expiration",
+          "contract": "OrcidUpdating",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.OrcidTests.test_missing_response_requires_explicit_expiration",
+          "contract": "OrcidUpdating",
+          "function": "right_requestUpdate",
+          "arguments": [
+            1,
+            1780272100,
+            [
+              true,
+              true
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xe6c7ac5f0b694b15e1bafbf89c7b1c2349f56b2fc687c5b2d946e41fe2561cf1",
+          "blockTimestamp": 1780272100,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272100,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_missing_response_requires_explicit_expiration",
+          "contract": "OrcidUpdating",
+          "function": "expireRequest",
+          "arguments": [
+            1
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xfe4e37d63316e2ad5650ef929b5125e7c4a7cab953d663041d85b344b855b756",
+          "blockTimestamp": 1780272107,
+          "events": [
+            {
+              "name": "failEvent",
+              "arguments": {
+                "_logMessage": "Response not received within time limit"
+              },
+              "logIndex": 0
+            },
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 4
+              },
+              "logIndex": 1
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 4,
+            "state": "Expired",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.OrcidTests.test_missing_response_requires_explicit_expiration",
+          "contract": "OrcidUpdating",
+          "function": "expireRequest",
+          "arguments": [
+            1
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": "Request is not pending",
+          "observedRevert": "execution reverted: Request is not pending",
+          "expectedReceiptStatus": 0,
+          "receiptStatus": 0,
+          "transactionHash": "0x2d798c19cabb808b1005108fc755d0fad6e06bdcd59105707264046a4f0a9b01",
+          "blockTimestamp": 1780272108,
+          "events": [],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 4,
+            "state": "Expired",
+            "requestedAt": 1780272100,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        }
+      ],
+      "quotaObservations": [],
+      "allMappedTestsPassed": true
+    },
+    "V6": {
+      "testSelectors": [
+        "DeliveryTests.test_missing_response_restores_credit_for_a_retry"
+      ],
+      "passedTests": [
+        "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry"
+      ],
+      "executionRecords": [
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "contract": "DeliveryHiring",
+          "function": "constructor",
+          "arguments": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x21ed5fec5c98170a951e9a454c0f32766f30ec8562a9fab1b2541ed30f283dfb",
+          "contractAddress": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+          "blockTimestamp": 1780272001
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "contract": "DeliveryHiring",
+          "function": "signContract",
+          "arguments": [],
+          "caller": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "role": "application",
+          "returnChecked": false,
+          "expectedReturn": null,
+          "observedReturn": null,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xd6f80089d524252cb8f3bec39249765ad94d815fd23f1ed16bd411d8cf33a66f",
+          "blockTimestamp": 1780272002,
+          "events": []
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            1,
+            1780272061,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x44ca1fdb925be80ec7e39899bb29d00688cc9d65f8068b8392974174979ec6cf",
+          "blockTimestamp": 1780272061,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 1,
+                "responseClauseId": 2,
+                "requestedAt": 1780272061,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272061,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            2,
+            1780272061,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xba3841c0a6708f1c749113d5c894b0bbe28ff2f191e18bf92fdd54868bf42563",
+          "blockTimestamp": 1780272062,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 2,
+                "responseClauseId": 2,
+                "requestedAt": 1780272061,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 2,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272061,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            3,
+            1780272061,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0xa2e53c7ecae79655c3741f4737c8da9c8e4cf35101025a3e9f795fa69c450d51",
+          "blockTimestamp": 1780272063,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 3,
+                "responseClauseId": 2,
+                "requestedAt": 1780272061,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 3,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272061,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "contract": "DeliveryHiring",
+          "function": "expireRequest",
+          "arguments": [
+            1
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x8bfdaf6a8671440d3674798c8d0d17d0d925de8cd7cc7d5d195cd3e330ef04d8",
+          "blockTimestamp": 1780272083,
+          "events": [
+            {
+              "name": "failEvent",
+              "arguments": {
+                "_logMessage": "Response not received within time limit"
+              },
+              "logIndex": 0
+            },
+            {
+              "name": "RequestClosed",
+              "arguments": {
+                "requestId": 1,
+                "state": 4
+              },
+              "logIndex": 1
+            }
+          ],
+          "requestAfter": {
+            "requestId": 1,
+            "stateCode": 4,
+            "state": "Expired",
+            "requestedAt": 1780272061,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "contract": "DeliveryHiring",
+          "function": "right_requestDelivery",
+          "arguments": [
+            4,
+            1780272084,
+            [
+              1,
+              100
+            ]
+          ],
+          "caller": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+          "role": "process",
+          "returnChecked": true,
+          "expectedReturn": true,
+          "observedReturn": true,
+          "expectedRevert": null,
+          "observedRevert": null,
+          "expectedReceiptStatus": 1,
+          "receiptStatus": 1,
+          "transactionHash": "0x1dc400490fe43a4e1b5723455d0f73c8acfc7dc0fcb5ee04501a49b240be3be8",
+          "blockTimestamp": 1780272084,
+          "events": [
+            {
+              "name": "RequestOpened",
+              "arguments": {
+                "requestId": 4,
+                "responseClauseId": 2,
+                "requestedAt": 1780272084,
+                "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+              },
+              "logIndex": 0
+            }
+          ],
+          "requestAfter": {
+            "requestId": 4,
+            "stateCode": 1,
+            "state": "Pending",
+            "requestedAt": 1780272084,
+            "responseClauseId": 2,
+            "responder": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "timeoutCount": 1
+          }
+        }
+      ],
+      "quotaObservations": [
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "step": "first request accepted",
+          "quotaIndex": 0,
+          "blockTimestamp": 1780272061,
+          "amount": 3,
+          "timeUnit": 1,
+          "byTime": 60,
+          "rest": 2,
+          "endTime": 1780272120
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "step": "quota exhausted",
+          "quotaIndex": 0,
+          "blockTimestamp": 1780272063,
+          "amount": 3,
+          "timeUnit": 1,
+          "byTime": 60,
+          "rest": 0,
+          "endTime": 1780272120
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "step": "monitor restores one unit",
+          "quotaIndex": 0,
+          "blockTimestamp": 1780272083,
+          "amount": 3,
+          "timeUnit": 1,
+          "byTime": 60,
+          "rest": 1,
+          "endTime": 1780272120
+        },
+        {
+          "test": "__main__.DeliveryTests.test_missing_response_restores_credit_for_a_retry",
+          "step": "retry consumes restored unit",
+          "quotaIndex": 0,
+          "blockTimestamp": 1780272084,
+          "amount": 3,
+          "timeUnit": 1,
+          "byTime": 60,
+          "rest": 0,
+          "endTime": 1780272120
+        }
+      ],
+      "allMappedTestsPassed": true
+    }
+  }
+}
